@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ห้องสมุดออนไลน์ (OPAC) | ธนบุรีศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ธ</span>ธนบุรีศึกษา</a>
+    <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">หน้าแรก</a>
+      <a href="history.html">ประวัติพระเจ้าตากสิน</a>
+      <a href="opac.html">ห้องสมุดออนไลน์</a>
+      <a href="news.html">ข่าวสาร/กิจกรรม</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom: var(--space-3);">
+  <div class="container">
+    <span class="eyebrow">Web OPAC</span>
+    <h1>ห้องสมุดออนไลน์</h1>
+    <p class="lede">ค้นหาหนังสือเกี่ยวกับประวัติศาสตร์ไทยแบบเรียลไทม์ พร้อมกรองตามหมวดหมู่ที่สนใจ</p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="opac-toolbar reveal">
+    <label class="search-box" for="book-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="book-search" placeholder="ค้นหาจากชื่อเรื่องหรือผู้แต่ง เช่น &quot;ธนบุรี&quot;, &quot;ตากสิน&quot;" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="filter-chips reveal" style="margin-bottom: var(--space-3);">
+    <button class="chip active" data-category="all">ทั้งหมด</button>
+    <button class="chip" data-category="history">ประวัติศาสตร์</button>
+    <button class="chip" data-category="biography">บุคคลสำคัญ</button>
+    <button class="chip" data-category="literature">วรรณกรรม</button>
+  </div>
+
+  <p class="result-count" id="result-count" aria-live="polite">พบ 9 รายการ</p>
+
+  <div class="book-grid" id="book-grid">
+    <!-- รายการหนังสือถูกสร้างขึ้นแบบไดนามิกโดย js/opac.js -->
+  </div>
+
+  <p class="form-note">
+    หมายเหตุ: ข้อมูลหนังสือในหน้านี้เป็นข้อมูลจำลอง (mock data) สำหรับสาธิตระบบสืบค้น
+    หากต้องการเชื่อมต่อกับฐานข้อมูลห้องสมุดจริง สามารถแทนที่ตัวแปร BOOK_DATA ใน js/opac.js ด้วยข้อมูลจาก API ได้
+  </p>
+</section>
+
+<footer class="site-footer container">
+  <div class="footer-bottom">© <span id="current-year"></span> ธนบุรีศึกษา — จัดทำขึ้นเพื่อการศึกษาเท่านั้น</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/opac.js"></script>
+</body>
+</html>

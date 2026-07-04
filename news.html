@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข่าวสาร/กิจกรรม | ธนบุรีศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ธ</span>ธนบุรีศึกษา</a>
+    <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">หน้าแรก</a>
+      <a href="history.html">ประวัติพระเจ้าตากสิน</a>
+      <a href="opac.html">ห้องสมุดออนไลน์</a>
+      <a href="news.html">ข่าวสาร/กิจกรรม</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom: var(--space-3);">
+  <div class="container">
+    <span class="eyebrow">อัปเดตล่าสุด</span>
+    <h1>ข่าวสารและกิจกรรม</h1>
+    <p class="lede">ติดตามนิทรรศการ เสวนาวิชาการ และความเคลื่อนไหวเกี่ยวกับประวัติศาสตร์ไทยและกรุงธนบุรี</p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="grid" style="grid-template-columns: 1.6fr 1fr; gap: var(--space-4); align-items: start;">
+
+    <div>
+      <div class="section-head reveal" style="margin-bottom: var(--space-2);">
+        <div><span class="kicker">รายการทั้งหมด</span><h2>ข่าวและกิจกรรมล่าสุด</h2></div>
+      </div>
+      <div id="news-list"><!-- สร้างแบบไดนามิกโดย js/news.js --></div>
+    </div>
+
+    <div class="card reveal">
+      <h3>เพิ่มข่าว/กิจกรรมใหม่</h3>
+      <p style="margin-bottom: var(--space-2);">ข้อมูลจะถูกบันทึกไว้ในเบราว์เซอร์นี้ (localStorage) สำหรับสาธิตการรองรับข้อมูลในอนาคต</p>
+
+      <div class="form-success" id="news-success">บันทึกข่าว/กิจกรรมเรียบร้อยแล้ว</div>
+
+      <form id="news-form">
+        <div class="form-field">
+          <label for="news-title">หัวข้อข่าว</label>
+          <input type="text" id="news-title" name="title" required placeholder="เช่น นิทรรศการวันกรุงธนบุรี">
+        </div>
+        <div class="form-field">
+          <label for="news-date">วันที่</label>
+          <input type="text" id="news-date" name="date" placeholder="เช่น 10 ก.ค. 2569">
+        </div>
+        <div class="form-field">
+          <label for="news-tag">ประเภท</label>
+          <select id="news-tag" name="tag">
+            <option value="นิทรรศการ">นิทรรศการ</option>
+            <option value="เสวนา">เสวนา</option>
+            <option value="ห้องสมุด">ห้องสมุด</option>
+            <option value="ทั่วไป">ทั่วไป</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="news-body">รายละเอียด</label>
+          <textarea id="news-body" name="body" rows="4" required placeholder="อธิบายรายละเอียดข่าว/กิจกรรม"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">บันทึกข่าว</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer container">
+  <div class="footer-bottom">© <span id="current-year"></span> ธนบุรีศึกษา — จัดทำขึ้นเพื่อการศึกษาเท่านั้น</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/news.js"></script>
+</body>
+</html>

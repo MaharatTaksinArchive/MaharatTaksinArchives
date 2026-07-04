@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ติดต่อเรา | ธนบุรีศึกษา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ธ</span>ธนบุรีศึกษา</a>
+    <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">หน้าแรก</a>
+      <a href="history.html">ประวัติพระเจ้าตากสิน</a>
+      <a href="opac.html">ห้องสมุดออนไลน์</a>
+      <a href="news.html">ข่าวสาร/กิจกรรม</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom: var(--space-3);">
+  <div class="container">
+    <span class="eyebrow">ติดต่อทีมงาน</span>
+    <h1>ติดต่อเรา</h1>
+    <p class="lede">มีคำถาม ข้อเสนอแนะ หรือต้องการเสนอข้อมูลเพิ่มเติม ส่งข้อความถึงเราได้ที่นี่</p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start;">
+
+    <div class="card reveal">
+      <h3>แบบฟอร์มติดต่อ</h3>
+      <div class="form-success" id="contact-success">ส่งข้อความเรียบร้อยแล้ว ขอบคุณที่ติดต่อเรา</div>
+      <form id="contact-form">
+        <div class="form-field">
+          <label for="c-name">ชื่อ-นามสกุล</label>
+          <input type="text" id="c-name" name="name" required placeholder="ชื่อของคุณ">
+        </div>
+        <div class="form-field">
+          <label for="c-email">อีเมล</label>
+          <input type="email" id="c-email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="c-subject">หัวข้อ</label>
+          <select id="c-subject" name="subject">
+            <option value="สอบถามข้อมูล">สอบถามข้อมูล</option>
+            <option value="แจ้งข้อผิดพลาด">แจ้งข้อผิดพลาดในเนื้อหา</option>
+            <option value="เสนอหนังสือเข้าห้องสมุด">เสนอหนังสือเข้าห้องสมุด</option>
+            <option value="อื่น ๆ">อื่น ๆ</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="c-message">ข้อความ</label>
+          <textarea id="c-message" name="message" rows="5" required placeholder="พิมพ์ข้อความของคุณที่นี่"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">ส่งข้อความ</button>
+      </form>
+      <p class="form-note">หมายเหตุ: หน้านี้ไม่มีการเชื่อมต่อเซิร์ฟเวอร์จริง ข้อความจะไม่ถูกส่งออกไปจริง (สำหรับสาธิต UI เท่านั้น)</p>
+    </div>
+
+    <div class="reveal">
+      <div class="section-head" style="margin-bottom: var(--space-2);">
+        <div><span class="kicker">ผู้จัดทำ</span><h2>เกี่ยวกับโครงการ</h2></div>
+      </div>
+      <div class="card" style="margin-bottom: var(--space-2);">
+        <h3>ธนบุรีศึกษา</h3>
+        <p>เว็บไซต์ให้ความรู้ด้านประวัติศาสตร์กรุงธนบุรีและสมเด็จพระเจ้าตากสินมหาราช
+        พร้อมระบบห้องสมุดออนไลน์ต้นแบบ จัดทำขึ้นเพื่อการศึกษาและเผยแพร่ความรู้ทางประวัติศาสตร์ไทย</p>
+      </div>
+      <div class="card">
+        <h3>ช่องทางติดต่ออื่น ๆ</h3>
+        <p>อีเมล: contact@thonburistudies.example<br>
+        เวลาทำการ: จันทร์–ศุกร์ 09:00–16:30 น.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer container">
+  <div class="footer-bottom">© <span id="current-year"></span> ธนบุรีศึกษา — จัดทำขึ้นเพื่อการศึกษาเท่านั้น</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // ฟอร์มติดต่อ: จำลองการส่งข้อความ (ไม่มี backend จริง)
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('contact-success').classList.add('show');
+    this.reset();
+    setTimeout(() => document.getElementById('contact-success').classList.remove('show'), 3000);
+  });
+</script>
+</body>
+</html>
